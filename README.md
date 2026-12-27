@@ -18,6 +18,7 @@ ame-uzume: 音量を読む / 変える / 見張る・出力先と入力先を選
   ame-uzume mute [on|off]    消音を切り替える(on / off で決め打ち)
   ame-uzume restore          最後に set / mute した音量に戻す(ログインのとき)
   ame-uzume watch            今の音量を 1 行、その後は変わるたびに 1 行(終わらない)
+  ame-uzume guard            Bluetooth で聴いている間、ほかの出力先を消音しておく(切れても漏れない。終わらない。guard.odin)
   ame-uzume list sinks       出力先の一覧(名前<TAB>説明<TAB>既定なら *)。sources で入力先
   ame-uzume use sink 名前    既定の出力先にし、流れている音も移す(source で入力先)
   ame-uzume list cards       音のカードの一覧 / ame-uzume profile カード プロファイル  カードのプロファイルを変える
