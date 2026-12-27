@@ -1,9 +1,11 @@
 # ame-uzume
 
+Read, set, mute and watch the volume, and choose audio outputs (PulseAudio/PipeWire).
+
 音量を読む・変える・消音・見張る・出力先を選ぶ小さなコマンド(Odin。wpctl・pactl の代わり)。
 
-[ame-shell](https://github.com/TatsuyaM2667/ame-shell)(Wayland のデスクトップシェル)の一部を、単独で使えるように切り出したものです。
-ame-shell は画面の要らない仕事を、1 つのことをして標準入出力でやりとりする小さなコマンドに分けています。これはその 1 つです。
+- 動くところ: PulseAudio か PipeWire(pipewire-pulse)のある Linux・FreeBSD
+- 1 つのことだけをして、標準入出力でやりとりします(Unix の考え方)。どのデスクトップ・スクリプト・バーからも使えます。[SeoritsuOS](https://github.com/TatsuyaM2667/SeoritsuOS)(旧名 ame-shell)から切り出したもので、SeoritsuOS は要りません。
 
 ## 使い方
 
@@ -26,18 +28,28 @@ set / mute した値は $XDG_STATE_HOME/ame-shell/volume に「45 0」の形で�
 終了コード: 0 できた / 1 音の口につながらない・変えられない / 2 使い方の誤り
 ```
 
-## ビルド
+## 入れ方
+
+Arch Linux(AUR):
 
 ```sh
-sh build.sh   # ./ame-uzume(Odin dev-2026-08 以降。libpulse などは実行時に読むので、ヘッダも -dev パッケージも要らない)
-odin test .
+yay -S ame-uzume-git
 ```
 
-実行に要るもの: `libpulse`
+ほかの OS(ソースから):
+
+```sh
+git clone https://github.com/TatsuyaM2667/ame-uzume.git && cd ame-uzume
+sh build.sh   # ./ame-uzume
+odin test .
+install -Dm755 ame-uzume ~/.local/bin/ame-uzume   # FreeBSD では install -m755
+```
+
+- 作るのに要るもの: Odin dev-2026-11a 以降(libpulse などは実行時に読むので、開発用のパッケージは要らない)
+- 実行に要るもの: `libpulse`
 
 ## このリポジトリについて
 
-正本は ame-shell の `odin/ame-uzume/main.odin` です。このリポジトリは `scripts/split-repos.sh` が生成して同期しています。
-直したいところがあれば ame-shell の方へお願いします。
+正本は SeoritsuOS の `odin/ame-uzume/main.odin` です。このリポジトリは `scripts/split-repos.sh` が生成して同期しています。直したいところがあれば SeoritsuOS の方へお願いします。
 
-ライセンス: GPL-3.0(ame-shell と同じ)
+ライセンス: GPL-3.0(SeoritsuOS と同じ)
